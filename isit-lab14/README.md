@@ -19,6 +19,9 @@
 
 Автотесты API (212 проверок без поиска) проходят.
 
+<img width="875" height="176" alt="02_ClickHouse_отвечает" src="https://github.com/user-attachments/assets/182bff14-a380-4f03-8c31-95e66e0ff250" />
+
+
 ### Предметная область
 
 Приложение «Доставка заказов» из лабораторной работы №13.
@@ -66,6 +69,8 @@ ENGINE = MergeTree
 PARTITION BY toYYYYMM(occurred_at)
 ORDER BY (toDate(occurred_at), type, id)
 ```
+<img width="879" height="587" alt="03_Тесты_192_из_212" src="https://github.com/user-attachments/assets/f4eaed54-0e0e-4abe-a23c-e357fab03072" />
+
 
 * **MergeTree** — основной движок ClickHouse: данные пишутся кусками, которые в фоне сливаются; подходит для журналов (события только добавляются).
 * **ORDER BY (день, тип, id)** — главное решение. Данные лежат отсортированными по этому ключу, поэтому запрос, ограничивающий день или тип, пропускает почти все данные, не читая их.
@@ -77,6 +82,9 @@ ORDER BY (toDate(occurred_at), type, id)
 2. **Склейка задач.** `SET export:scheduled 1 NX EX 60` в Redis возвращает «да» только первому: он ставит задачу `events_export`. Сколько бы событий ни случилось, пока задача ждёт в очереди, новых не ставится.
 3. **Воркер** (`EventsExportJob`) берёт блокировку `export:lock`, спрашивает у ClickHouse отметку прогресса (`SELECT max(id) FROM events`), берёт из PostgreSQL события с большими номерами пачкой до 5000 штук и вставляет их в ClickHouse одним запросом.
 4. Журнал, накопленный до подключения ClickHouse, переносится командой `php bin/export-events.php --all`.
+
+<img width="877" height="220" alt="04_Перенос_событий" src="https://github.com/user-attachments/assets/7e495278-bf7e-4213-9ad8-92e68052a60a" />
+
 
 ### Описание аналитических запросов
 
@@ -90,6 +98,9 @@ ORDER BY (toDate(occurred_at), type, id)
 | 3 | пять самых активных участников | `GROUP BY user_id, user_name, user_role`, `ORDER BY actions DESC`, `LIMIT 5` |
 | 4 | распределение по категориям за 7 дней | число и доля в процентах |
 | 5 | активность по часам суток (свой запрос) | `toHour(occurred_at)` |
+
+<img width="550" height="857" alt="06_Аналитика" src="https://github.com/user-attachments/assets/aec6c3bb-bb1c-4d5a-abcb-0e9135249245" />
+
 
 **Результаты запросов (по данным 20 000 событий):**
 * События по типам: чаще всего `task_updated` (8515), `task_created` (3793), `login` (3752).
@@ -109,6 +120,9 @@ ORDER BY (toDate(occurred_at), type, id)
 | События по дням | Time series | ритм: будни и выходные |
 | События по типам | Bar chart | какие действия самые частые |
 
+<img width="954" height="834" alt="08_Grafana_Панель" src="https://github.com/user-attachments/assets/4fadc77f-5431-4bcb-a4bf-af2071cce975" />
+
+
 ### Результаты сравнения скорости ClickHouse и PostgreSQL
 
 Скрипт `php bin/benchmark-ch.php` на 5 000 000 строк:
@@ -122,6 +136,8 @@ ORDER BY (toDate(occurred_at), type, id)
 | Часы суток за последние 7 дней | 156 | 5.5 | ×28.3 |
 | Разных участников среди поисков | 233 | 9.2 | ×25.2 |
 
+<img width="990" height="234" alt="10_Сравнение_скорости" src="https://github.com/user-attachments/assets/a5798e77-ddd9-49b1-b179-53012156cb29" />
+
 **Место на диске:** PostgreSQL 524 МБ (с индексами), ClickHouse 69 МБ. ClickHouse компактнее в 7.6 раза.
 
 **Анализ.** ClickHouse быстрее на всех запросах: в разы (от ×9 до ×76). Разница зависит от запроса:
@@ -134,6 +150,9 @@ ORDER BY (toDate(occurred_at), type, id)
 ### Тестирование
 
 `php tests/api-tests.php --skip-search`: 212 проверок, все проходят.
+
+<img width="988" height="538" alt="09_Тесты_212_из_212" src="https://github.com/user-attachments/assets/fa161f6c-d8e4-4337-b226-09c39dab1004" />
+
 
 ### Вывод
 
