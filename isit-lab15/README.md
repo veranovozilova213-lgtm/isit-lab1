@@ -68,6 +68,12 @@ AI_MODE=openai OPENAI_API_KEY=... php -S localhost:8000 -t public
 
 Все адаптеры реализуют интерфейс `AiClient::complete($system, $user, $options)` и возвращают `['text', 'input_tokens', 'output_tokens']` или бросают `AiException` с тремя полями: код ответа сервиса (401, 429, 500, 0 для «нет ответа»), `retryable` (имеет ли смысл повторить) и `retryAfter` (через сколько секунд просит повторить сервис). Отправку HTTP-запроса выполняет общий `AiHttp` (таймаут 20 секунд, подключение 3 секунды); адаптеры только собирают запрос и разбирают ответ.
 
+![Режим mock](images/01-ai-check-mock.png)
+
+![Проверка адаптеров на заглушке](images/04-ai-check-stub.png)
+
+![Повторы](images/05-ai-check-stub-retry.png)
+
 ### Описание модуля взаимодействия с AI-сервисом
 
 `AiService::ask($feature, [$system, $user], $options)` выполняет пять шагов:
