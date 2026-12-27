@@ -16,7 +16,7 @@
 - профилирование (`bin/profile.php`, заголовки `X-Response-Time` и `X-DB-Queries`, журнал медленных запросов): найдено и исправлено шесть слабых мест с цифрами «до и после»;
 - документация проекта и план демонстрации.
 
-![Клиент](../images/02-client.png)
+![Клиент](images/02-client.png)
 
 ## Предметная область
 
@@ -53,13 +53,13 @@ php bin/worker.php
 php bin/smoke.php --strict
 ```
 
-![Docker ps](../images/01-docker-ps.png)
+![Docker ps](images/01-docker-ps.png)
 
-![Smoke: полный набор](../images/06-smoke-strict.png)
+![Smoke: полный набор](images/06-smoke-strict.png)
 
-![Smoke OK](../images/04-smoke-ok.png)
+![Smoke OK](images/04-smoke-ok.png)
 
-![init-db](../images/05-init-db.png)
+![init-db](images/05-init-db.png)
 
 ## Результаты комплексного тестирования
 
@@ -74,15 +74,15 @@ php bin/smoke.php --strict
 
 Подробная таблица: `docs/testing.md`.
 
-![Старт тестов](../images/03-tests-start.png)
+![Старт тестов](images/03-tests-start.png)
 
-![e2e после фона](../images/07-e2e-after.png)
+![e2e после фона](images/07-e2e-after.png)
 
-![e2e все зелёные](../images/10-e2e-all-green.png)
+![e2e все зелёные](images/10-e2e-all-green.png)
 
-![Итог e2e и docs-check](../images/12-e2e-docs-final.png)
+![Итог e2e и docs-check](images/12-e2e-docs-final.png)
 
-![docs-check все зелёные](../images/11-docs-check-all-green.png)
+![docs-check все зелёные](images/11-docs-check-all-green.png)
 
 ## Оптимизация
 
@@ -90,15 +90,15 @@ php bin/smoke.php --strict
 
 Подробно (цифры «до и после»): `docs/changes.md`.
 
-![Заголовки X-Response-Time и X-DB-Queries](../images/08-headers.png)
+![Заголовки X-Response-Time и X-DB-Queries](images/08-headers.png)
 
-![Профиль после оптимизации](../images/09-profile-after.png)
+![Профиль после оптимизации](images/09-profile-after.png)
 
 ## Демонстрация
 
 План на 10 минут, запасной план и вопросы для защиты: `docs/demo.md`.
 
-![Архитектура](../images/architecture.png)
+![Архитектура](images/architecture.png)
 
 ## Заключение
 
